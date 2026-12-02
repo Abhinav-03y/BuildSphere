@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BuildSphere</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>BuildSphere</h1>
+  <p>Project &amp; task manager. Your data is saved in this browser, so no database is needed.</p>
+</header>
+
+<main>
+  <!-- Dashboard numbers -->
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><b id="statProjects">0</b><span>Projects</span></div>
+    <div class="stat"><b id="statTasks">0</b><span>Total tasks</span></div>
+    <div class="stat"><b id="statDone">0</b><span>Completed</span></div>
+    <div class="stat"><b id="statPending">0</b><span>Pending</span></div>
+  </section>
+
+  <div class="grid">
+    <!-- Left column: projects -->
+    <div>
+      <section class="panel">
+        <h2>New project</h2>
+        <form id="projectForm" novalidate>
+          <label for="projectName">Project name</label>
+          <input id="projectName" maxlength="60" placeholder="e.g. Website redesign">
+          <label for="projectCategory">Category</label>
+          <input id="projectCategory" maxlength="40" placeholder="e.g. Design">
+          <button class="btn-primary" type="submit">Add project</button>
+          <p class="error" id="projectError" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Projects</h2>
+        <div id="projectList"></div>
+      </section>
+    </div>
+
+    <!-- Right column: tasks -->
+    <div>
+      <section class="panel">
+        <h2 id="taskFormTitle">New task</h2>
+        <form id="taskForm" novalidate>
+          <label for="taskTitle">Task title</label>
+          <input id="taskTitle" maxlength="100" placeholder="e.g. Draft the homepage layout">
+          <div class="row">
+            <div>
+              <label for="taskProject">Project</label>
+              <select id="taskProject"></select>
+            </div>
+            <div>
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority">
+                <option>High</option><option selected>Medium</option><option>Low</option>
+              </select>
+            </div>
+            <div>
+              <label for="taskStatus">Status</label>
+              <select id="taskStatus">
+                <option>To Do</option><option>In Progress</option><option>Done</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn-primary" type="submit" id="taskSubmit">Add task</button>
+            <button class="btn-ghost btn-cancel" type="button" id="taskCancel" hidden>Cancel edit</button>
+          </div>
+          <p class="error" id="taskError" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Tasks</h2>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search by task or project" aria-label="Search tasks">
+          <select id="filterStatus" aria-label="Filter by status">
+            <option value="All">All statuses</option>
+            <option>To Do</option><option>In Progress</option><option>Done</option>
+          </select>
+        </div>
+        <div id="taskList"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
