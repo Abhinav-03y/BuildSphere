@@ -97,6 +97,10 @@ button {
 .task-actions select { width: auto; padding: 4px 6px; font-size: .8rem; }
 .empty { color: var(--muted); text-align: center; padding: 24px 8px; }
 
+/* ---------- Due dates & backup ---------- */
+.overdue { color: var(--bad); font-weight: 600; }
+.hint { color: var(--muted); font-size: .85rem; margin: 0 0 10px; }
+
 /* ---------- Mobile ---------- */
 @media (max-width: 800px) {
   .stats { grid-template-columns: repeat(2, 1fr); }

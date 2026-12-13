@@ -23,7 +23,7 @@
   </section>
 
   <div class="grid">
-    <!-- Left column: projects -->
+    <!-- Left column: projects and backup -->
     <div>
       <section class="panel">
         <h2>New project</h2>
@@ -40,6 +40,17 @@
       <section class="panel">
         <h2>Projects</h2>
         <div id="projectList"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Backup</h2>
+        <p class="hint">Save your data to a file, or load a saved file on another computer.</p>
+        <div class="row">
+          <button class="btn-ghost" type="button" id="exportBtn">Export data</button>
+          <button class="btn-ghost" type="button" id="importBtn">Import data</button>
+        </div>
+        <input type="file" id="importFile" accept="application/json" hidden>
+        <p class="error" id="backupError" role="alert"></p>
       </section>
     </div>
 
@@ -68,6 +79,8 @@
               </select>
             </div>
           </div>
+          <label for="taskDue">Due date (optional)</label>
+          <input id="taskDue" type="date">
           <div class="row">
             <button class="btn-primary" type="submit" id="taskSubmit">Add task</button>
             <button class="btn-ghost btn-cancel" type="button" id="taskCancel" hidden>Cancel edit</button>
